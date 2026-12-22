@@ -35,6 +35,10 @@ describe('FEATURES', () => {
   it('keeps onboarding enabled', () => {
     expect(FEATURES.onboarding).toBe(true)
   })
+
+  it('keeps the privacy screen enabled', () => {
+    expect(FEATURES.privacyScreen).toBe(true)
+  })
 })
 
 describe('app metadata', () => {

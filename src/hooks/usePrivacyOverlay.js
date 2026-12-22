@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
+import { FEATURES } from '@/lib/config'
 
 /**
  * Returns true while the app is backgrounded, which triggers the privacy overlay.
@@ -9,6 +10,8 @@ export function usePrivacyOverlay() {
   const [isPrivate, setIsPrivate] = useState(false)
 
   useEffect(() => {
+    if (!FEATURES.privacyScreen) return undefined
+
     const hide = () => setIsPrivate(true)
 
     if (Capacitor.isNativePlatform()) {

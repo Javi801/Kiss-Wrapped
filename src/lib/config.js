@@ -8,6 +8,7 @@
  */
 
 import { version } from '../../package.json'
+import capacitorConfig from '../../capacitor.config.json'
 
 // Feature flags. Set to true to enable a feature.
 export const FEATURES = {
@@ -15,6 +16,10 @@ export const FEATURES = {
   pdfExport: false,
   // Onboarding: shown to new installs and restartable from the settings.
   onboarding: true,
+  // Privacy cover while backgrounded (JS overlay and native recents hiding).
+  // Set in capacitor.config.json (plugins.PrivacyScreen.enabled), which MainActivity
+  // also reads; turn it off only for a local build to take README screenshots.
+  privacyScreen: capacitorConfig.plugins?.PrivacyScreen?.enabled !== false,
 }
 
 // App metadata shown in the UI. The version has a single source: package.json.

@@ -5,7 +5,11 @@ import { createRoot } from 'react-dom/client'
 import { COPY, SCREENS } from '@/lib/constants'
 import { todayString } from '@/lib/date'
 
-const mockFeatures = vi.hoisted(() => ({ onboarding: false, pdfExport: false }))
+const mockFeatures = vi.hoisted(() => ({
+  onboarding: false,
+  pdfExport: false,
+  privacyScreen: true,
+}))
 const mockNative = vi.hoisted(() => ({ isNative: false }))
 const mockCapacitorApp = vi.hoisted(() => ({ listeners: {}, removed: [], exitApp: null }))
 const mockStorage = vi.hoisted(() => ({
@@ -122,6 +126,7 @@ beforeEach(() => {
   mockCapacitorApp.removed = []
   mockCapacitorApp.exitApp = vi.fn()
   mockFeatures.onboarding = false
+  mockFeatures.privacyScreen = true
   mockNative.isNative = false
   mockStorage.savePeopleToDevice.mockResolvedValue(undefined)
   mockStorage.saveSettings.mockResolvedValue(undefined)
@@ -990,6 +995,16 @@ describe('App — privacy overlay', () => {
     expect(visibleScreens()).toContain('privacy')
 
     act(() => mockCapacitorApp.listeners.appStateChange({ isActive: true }))
+    expect(visibleScreens()).not.toContain('privacy')
+  })
+
+  it('never covers the app when the privacy screen flag is off', async () => {
+    mockFeatures.privacyScreen = false
+    mockNative.isNative = true
+    await boot()
+    act(() => {
+      document.dispatchEvent(new Event('pause'))
+    })
     expect(visibleScreens()).not.toContain('privacy')
   })
 

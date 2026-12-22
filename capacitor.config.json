@@ -1,5 +1,10 @@
 {
   "appId": "io.kisswrapped",
   "appName": "Kiss Wrapped",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "PrivacyScreen": {
+      "enabled": true
+    }
+  }
 }
